@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendopo Gading | Pendaftaran Kelas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F1EBDA;--pp:#FAF6EB;--tk:#3B2819;--jd:#1E3B2D;--br:#A47E2C;--ln:#D9CFB6;--mu:#6F6250}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;background:var(--iv);color:var(--tk)}
+h1,h2,h3,.brand{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.2rem)}h2{font-size:1.7rem}h3{font-size:1.15rem}
+a{color:inherit}p{margin:0 0 .8em}.mut{color:var(--mu);font-size:.92rem}
+.demo{background:var(--tk);color:#E8DDC3;font-size:.8rem;text-align:center;padding:4px 8px}
+nav{background:var(--jd);color:var(--pp);display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav .brand{font-size:1.3rem;text-decoration:none;margin:0 auto 0 0}
+nav a.l,nav button{color:var(--pp);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.92rem;background:none;border:0;cursor:pointer;font-family:inherit}
+nav a.l:hover,nav button:hover{background:#ffffff1f}
+.dot{background:var(--br);color:#fff;border-radius:9px;padding:0 6px;font-size:.75rem;margin-left:4px}
+.hero{background:var(--jd);color:var(--pp);padding:48px 16px 0;overflow:hidden}
+.hero .in{max-width:1000px;margin:auto;display:grid;gap:24px;align-items:end}
+@media(min-width:800px){.hero .in{grid-template-columns:1.2fr 1fr}}
+.hero p{max-width:34em;color:#D9D2BD}.hero svg{width:100%;max-width:420px;justify-self:center;display:block}
+.wrap{max-width:1000px;margin:auto;padding:32px 16px 56px}.narrow{max-width:640px}
+.btn{display:inline-block;background:var(--br);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:none;color:inherit;border:1.5px solid currentColor}.btn.sm{padding:6px 12px;font-size:.88rem}
+.btn.red{background:#8A3B2E}.lnk{background:none;border:0;color:#8A3B2E;cursor:pointer;font:inherit;text-decoration:underline}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px;align-items:center}
+.chip{border:1.5px solid var(--ln);background:var(--pp);border-radius:20px;padding:5px 14px;cursor:pointer;font:inherit}
+.chip.on{background:var(--tk);color:var(--pp);border-color:var(--tk)}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--ln);text-decoration:none}
+.row:hover h3{color:var(--br)}.row h3{margin:0 0 2px}.row p{margin:0}
+.date{background:var(--tk);color:var(--pp);text-align:center;border-radius:4px 4px 28px 28px;padding:8px 0 12px}
+.date b{display:block;font:400 1.7rem Marcellus,serif;line-height:1}.date span{font-size:.8rem}
+.right{text-align:right;font-size:.92rem}.right b{display:block;font-size:1.05rem}
+.badge{display:inline-block;border-radius:5px;padding:2px 9px;font-size:.8rem;font-weight:600}
+.b-w{background:#F4E2A1;color:#5E4700}.b-c{background:#BFDDC4;color:#17421F}.b-x{background:#DDD7C8;color:#524838}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:.92rem}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1.5px solid var(--ln);border-radius:7px;background:var(--pp);font:400 1rem Figtree,sans-serif;color:var(--tk)}
+textarea{min-height:72px}.chips input{width:auto;margin:0}
+.fr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.fr input{margin:0}@media(max-width:560px){.fr{grid-template-columns:1fr}}
+.total{display:flex;justify-content:space-between;font:1.3rem Marcellus,serif;border-top:2px solid var(--tk);padding:14px 0;margin:18px 0}
+.panel{background:var(--pp);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:0}.kv dt{color:var(--mu)}.kv dd{margin:0}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin-bottom:20px}
+.tabs a{padding:9px 14px;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a.on{border-color:var(--br);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stats div{border-left:4px solid var(--br);padding:4px 12px}.stats b{display:block;font:1.7rem Marcellus,serif}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mu);font-weight:600}
+.cl{display:block;padding:12px 0;border-top:1px solid var(--ln);text-decoration:none}
+.cl small{color:var(--mu)}
+#msgs{background:var(--pp);border:1px solid var(--ln);border-radius:10px;padding:14px;height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:8px 12px;border-radius:12px;background:#E7DFC9;align-self:flex-start;white-space:pre-wrap;word-break:break-word}
+.m.me{background:var(--jd);color:var(--pp);align-self:flex-end}
+.m.sys{align-self:center;background:none;border:1.5px dashed var(--br);color:var(--tk);font-size:.88rem;text-align:center}
+.m img,.proof{max-width:100%;max-height:260px;border-radius:8px;display:block;margin-top:6px}
+.m small{display:block;opacity:.65;font-size:.72rem}
+.send{display:flex;gap:8px;margin-top:10px;align-items:center}.send input[type=text]{margin:0}
+#modal{position:fixed;inset:0;background:#2b1d1099;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.on{display:flex}#modal>div{background:var(--pp);border-radius:12px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tk);color:var(--pp);padding:10px 18px;border-radius:8px;display:none;z-index:30}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.back{display:inline-block;margin-bottom:14px;color:var(--mu)}
+#app{padding-bottom:30px}
+nav .um{position:relative}#mn{position:absolute;right:0;top:112%;background:var(--pp);border-radius:8px;min-width:200px;box-shadow:0 8px 24px #0005;padding:6px}
+#mn a,#mn button{display:block;width:100%;text-align:left;color:var(--tk);text-decoration:none;padding:9px 12px;border-radius:6px}#mn a:hover,#mn button:hover{background:var(--iv)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;margin:12px 0}.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.steps li::before{content:counter(s);background:var(--jd);color:var(--pp);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-family:Marcellus,serif}.steps p{margin:2px 0 0;color:var(--mu)}
+.top{list-style:none;padding:0;margin:0}.top li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.top .rk{font:1.25rem Marcellus,serif}.top .bar{height:4px;background:var(--br);border-radius:2px;margin-top:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal button{aspect-ratio:1;border:0;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;padding:0}.gal button:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}.gal span{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;background:linear-gradient(transparent,#000b);color:#fff;font-size:.82rem;text-align:left}
+button.cl{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);font:inherit;color:inherit;cursor:pointer}button.cl:hover h3{color:var(--br)}
+#wa{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#wab{width:62px;height:62px;border-radius:50%;background:#25D366;border:0;cursor:pointer;box-shadow:0 6px 18px #0004;display:grid;place-items:center}#wab svg{width:34px;height:34px;fill:#fff}
+#wap{width:min(340px,calc(100vw - 32px));background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 36px #0005}
+.wh{background:#075E54;color:#fff;display:flex;gap:12px;align-items:center;padding:16px}.wh svg{width:32px;height:32px;fill:#fff;flex:none}.wh div{flex:1}.wh button{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.wb{padding:16px}.wm{background:#E2E8F0;color:#475569;border-radius:10px;padding:12px;margin-bottom:12px;font-size:.95rem}.wb input,.wb textarea{margin:0 0 10px;border-radius:10px}.wb input:focus,.wb textarea:focus{border-color:#25D366;outline:0}
+.wsend{width:100%;background:#25D366;color:#fff;border:0;border-radius:10px;padding:12px;font:700 1rem Figtree,sans-serif;cursor:pointer;display:flex;gap:8px;justify-content:center;align-items:center}.wsend svg{width:20px;height:20px;fill:#fff}
+@media(prefers-reduced-motion:no-preference){.btn,.chip{transition:filter .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="demo">Mode demo: data tersimpan di browser ini saja. Buka di dua tab (peserta dan admin) untuk mencoba chat.</div>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="modal"></div><div id="toast"></div>
+<svg style="display:none"><symbol id="wi" viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.200 3 16 3zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-4 1 1.100-3.900-.3-.4A10.600 10.600 0 0 1 5.400 16C5.400 10.200 10.200 5.400 16 5.400S26.600 10.200 26.600 16 21.800 26.600 16 26.600z"/><path d="M22.200 19.300c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.200-.2.2-.4.2-.7.1-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.300-.2-.3 0-.5.1-.7l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.2 2.200 3.400 5.400 4.700 3.200 1.300 3.200.9 3.800.8.600-.1 1.900-.8 2.100-1.500.3-.7.3-1.400.2-1.500-.1-.2-.3-.2-.6-.4z"/></symbol></svg>
+<div id="wa"><div id="wap" hidden><div class="wh"><svg><use href="#wi"/></svg><div><b>Pendopo Gading CS</b><br><small>Tanya kelas dan event</small></div><button onclick="waT()" aria-label="Tutup">&times;</button></div>
+<div class="wb"><div class="wm">Halo! Ada yang bisa kami bantu? Silakan isi form di bawah ini untuk chat langsung ke CS via WhatsApp.</div><input id="wan" placeholder="Nama Anda"><textarea id="wam" placeholder="Tulis pesan Anda..."></textarea><button class="wsend" onclick="waSend()"><svg><use href="#wi"/></svg>Kirim via WhatsApp</button></div></div>
+<button id="wab" onclick="waT()" aria-label="Chat via WhatsApp"><svg><use href="#wi"/></svg></button></div>
+
+<script>
+/* ===== Konfigurasi ===== */
+const ADMIN_EMAILS=['admin@pendopogading.id'];   // tambah email admin di sini
+const WA_NUMBER='6281234567890';                  // nomor WhatsApp CS (format 62, tanpa +)
+
+/* ===== Util ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const fD=t=>new Date(t).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+const fT=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':');
+const fDT=t=>fD(t)+', '+fT(t);
+const toLocal=t=>new Date(t-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)}
+function modal(h){$('#modal').innerHTML='<div>'+h+'</div>';$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+
+/* ===== Data (localStorage) ===== */
+function seed(){
+ const d=(n,h)=>{const x=new Date();x.setDate(x.getDate()+n);x.setHours(h,0,0,0);return x.getTime()};
+ const k=(id,nama,jenis,ins,n,h,dur,lok,harga,kuota,desk)=>({id,nama,jenis,instruktur:ins,start:d(n,h),end:d(n,h+dur),lokasi:lok,harga,kuota,aktif:true,deskripsi:desk});
+ return{classes:[
+  k('c1','Tari Jawa Klasik','Tari','Ibu Sekar Wulan',3,16,2,'Pendopo Utama',150000,12,'Belajar gerak dasar tari Jawa: sikap tubuh, tempo, dan ekspresi. Cocok untuk pemula, selendang disediakan.'),
+  k('c2','Membatik Tulis untuk Pemula','Kerajinan','Pak Darmo',5,9,3,'Serambi Timur',225000,8,'Dari mencanting sampai pewarnaan. Setiap peserta membawa pulang satu kain karyanya sendiri.'),
+  k('c3','Gamelan Dasar','Musik','Mas Bayu',7,19,2,'Pendopo Utama',120000,10,'Kenalan dengan saron, bonang, dan kendang, lalu main satu gending sederhana bersama.'),
+  k('c4','Yoga Pagi di Pendopo','Kesehatan','Kak Laras',2,6,1,'Pendopo Utama',90000,15,'Sesi yoga lembut menghadap taman. Bawa matras sendiri atau pinjam di tempat.'),
+  k('c5','Workshop Keramik','Kerajinan','Ibu Rini',10,14,3,'Rumah Kayu',275000,2,'Membentuk cangkir dari tanah liat dengan teknik pinch dan coil. Kuota kecil agar tiap peserta didampingi.')
+ ],bookings:[],messages:[],audit:[],settings:{bank:'BCA 1234567890 a.n. Pendopo Gading',jam:24,instruksi:'Transfer sesuai nominal total, lalu kirim bukti transfer lewat chat admin.'}}
+}
+let db;const load=()=>{try{db=JSON.parse(localStorage.pg_db)}catch{}if(!db||!db.classes)db=seed()};
+const save=()=>{try{localStorage.pg_db=JSON.stringify(db)}catch{toast('Penyimpanan penuh. Hapus sebagian data demo.')}};
+load();
+let me=null;try{me=JSON.parse(localStorage.pg_user||'null')}catch{}
+const isAdmin=()=>!!me&&ADMIN_EMAILS.includes(me.email);
+const cls=id=>db.classes.find(c=>c.id===id),bk=id=>db.bookings.find(b=>b.id===id);
+const used=cid=>db.bookings.filter(b=>b.cid===cid&&['WAITLISTED','CONFIRMED'].includes(b.status)).reduce((a,b)=>a+b.jumlah,0);
+const sisa=c=>c.kuota-used(c.id);
+const ST={WAITLISTED:['Waitlisted','b-w'],CONFIRMED:['Confirmed','b-c'],CANCELLED:['Cancelled','b-x'],EXPIRED:['Expired','b-x']};
+const badge=s=>`<span class="badge ${ST[s][1]}">${ST[s][0]}</span>`;
+const aud=(a,t)=>{db.audit.unshift({by:me.email,aksi:a,target:t||'',at:Date.now()});db.audit=db.audit.slice(0,50)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function addMsg(bid,tipe,isi,img){db.messages.push({id:uid(),bid,tipe,isi,img:img||'',at:Date.now(),rA:tipe!=='user',rU:tipe==='user'})}
+function sweep(){let ch=0;db.bookings.forEach(b=>{if(b.status==='WAITLISTED'&&b.expires<Date.now()){b.status='EXPIRED';addMsg(b.id,'system','Batas waktu transfer lewat. Booking kedaluwarsa dan kursi dikembalikan.');ch=1}});if(ch)save()}
+const unread=()=>!me?0:db.messages.filter(m=>isAdmin()?(m.tipe==='user'&&!m.rA):(bk(m.bid)?.email===me.email&&m.tipe!=='user'&&!m.rU)).length;
+const bukti=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.src=fr.result};fr.readAsDataURL(f)});
+
+/* ===== Auth (simulasi akun Google) ===== */
+function login(){modal(`<h2>Masuk dengan Google</h2><p class="mut">Mode demo: isi akun Google simulasi. Email admin demo: ${ADMIN_EMAILS[0]}</p>
+<label>Email<input id="le" type="email" value="${esc(me?.email||'')}" placeholder="nama@gmail.com"></label>
+<label>Nama<input id="ln" placeholder="Nama kamu"></label><button class="btn" onclick="doLogin()">Lanjut</button>`)}
+function doLogin(){const e=$('#le').value.trim().toLowerCase(),n=$('#ln').value.trim()||e.split('@')[0];
+ if(!/^\S+@\S+\.\S+$/.test(e))return toast('Format email belum benar');
+ me={email:e,nama:n};localStorage.pg_user=JSON.stringify(me);closeM();
+ if(isAdmin()&&(location.hash===''||location.hash==='#/'))location.hash='#/admin';else route()}
+function logout(){me=null;localStorage.removeItem('pg_user');location.hash='#/';route()}
+const gate=()=>`<div class="wrap narrow"><h1>Masuk dulu ya</h1><p>Halaman ini hanya untuk akun yang sudah login.</p><button class="btn" onclick="login()">Masuk dengan Google</button></div>`;
+const msg=(t,p,href)=>`<div class="wrap narrow"><h1>${t}</h1><p>${p}</p><a class="btn" href="${href}">Kembali</a></div>`;
+
+/* ===== Router ===== */
+let post=null,fj='Semua',fd='',cf='',bf={c:'',s:'',q:''},pc='',pall=0,pimg='';
+function nav(){
+ const u=unread(),b=u?`<span class="dot">${u}</span>`:'';
+ const L=[['top','About'],['jadwal','Jadwal'],['sahabat','Sahabat Pendopo'],['people','The People'],['artikel','Artikel']];
+ const menu=me?`<div class="um"><button onclick="toggleMenu(event)">${esc(me.nama)}${b} &#9662;</button><div id="mn" hidden>${isAdmin()?'<a href="#/admin">Panel Admin</a>':`<a href="#/booking-saya">Booking Saya</a><a href="#/chat">Chat${b}</a>`}<a href="#/akun">Pengaturan Akun</a><button onclick="logout()">Keluar</button></div></div>`:`<button onclick="login()">Masuk dengan Google</button>`;
+ $('#nav').innerHTML=`<a class="brand" href="#/" onclick="go('top');return false">Pendopo Gading</a>`+L.map(([i,t])=>`<a class="l" href="#/" onclick="go('${i}');return false">${t}</a>`).join('')+menu;
+}
+function route(){
+ sweep();const [,p,a,b]=location.hash.split('/');let h;
+ const needs=['daftar','booking','booking-saya','chat','admin','akun'].includes(p);
+ if(needs&&!me)h=gate();
+ else if(p==='kelas')h=vKelas(a);
+ else if(p==='daftar')h=vDaftar(a);
+ else if(p==='booking')h=vBooking(a);
+ else if(p==='booking-saya')h=vMine();
+ else if(p==='akun')h=vAkun();
+ else if(p==='chat')h=a?vChat(a,false):vThreads(false);
+ else if(p==='admin')h=isAdmin()?vAdmin(a,b):msg('Khusus admin','Akun ini tidak terdaftar sebagai admin.','#/');
+ else h=vHome();
+ $('#app').innerHTML=h;nav();if(post){post();post=null}
+ const same=route.last===location.hash;route.last=location.hash;
+ if(!same&&!(p==='chat'&&a)&&!(p==='admin'&&a==='chat'&&b))window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('storage',()=>{load();const m=$('#msgs');if(m)refreshMsgs();else if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName))route();else nav()});
+
+/* ===== Halaman publik ===== */
+function vHome(){
+ const up=db.classes.filter(c=>c.aktif&&c.end>Date.now()).sort((a,b)=>a.start-b.start);
+ const jn=[...new Set(up.map(c=>c.jenis))];
+ const list=up.filter(c=>(fj==='Semua'||c.jenis===fj)&&(!fd||toLocal(c.start).slice(0,10)===fd));
+ return `<section class="hero"><div class="in"><div><h1>Belajar di bawah atap joglo.</h1>
+ <p>Pendopo Gading adalah ruang belajar dan berkumpul bergaya joglo, tempat kelas tari, batik, gamelan, yoga, dan keramik berlangsung. Suasananya hangat, pesertanya ramah, dan pemula selalu disambut.</p>
+ <p><a class="btn" href="#jadwal" onclick="document.getElementById('jadwal').scrollIntoView({behavior:'smooth'});return false">Lihat jadwal</a></p></div>
+ <svg viewBox="0 0 320 190" aria-hidden="true"><path d="M70 62L160 18l90 44-12 8-78-36-78 36z" fill="#A47E2C"/><path d="M14 112L160 44l146 68-18 12-128-58-128 58z" fill="#F1EBDA"/>
+ <g fill="#C9B98F"><rect x="52" y="124" width="9" height="66"/><rect x="108" y="124" width="9" height="66"/><rect x="203" y="124" width="9" height="66"/><rect x="259" y="124" width="9" height="66"/></g><rect x="0" y="186" width="320" height="4" fill="#F1EBDA"/></svg></div></section>
+ <section class="wrap" id="jadwal"><h2>Jadwal kelas</h2><div class="chips">
+ ${['Semua',...jn].map(j=>`<button class="chip ${fj===j?'on':''}" data-j="${esc(j)}" onclick="fj=this.dataset.j;route()">${esc(j)}</button>`).join('')}
+ <input type="date" value="${fd}" aria-label="Filter tanggal" onchange="fd=this.value;route()">${fd?'<button class="lnk" onclick="fd=\'\';route()">Hapus tanggal</button>':''}</div>
+ ${list.map(row).join('')||'<p class="mut">Belum ada kelas untuk filter ini. Coba pilih jenis atau tanggal lain.</p>'}</section>${secCara()}${secSahabat()}${secPeople()}${secArtikel()}`}
+function row(c){const s=sisa(c),d=new Date(c.start);
+ return `<a class="row" href="#/kelas/${c.id}"><div class="date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('id-ID',{month:'short'})}</span></div>
+ <div><h3>${esc(c.nama)}</h3><p>${esc(c.instruktur)}</p><p class="mut">${fD(c.start)}, ${fT(c.start)} sampai ${fT(c.end)} di ${esc(c.lokasi)}</p></div>
+ <div class="right"><b>${rp(c.harga)}</b>${s>0?`Sisa ${s} kursi`:'<span class="badge b-x">Penuh</span>'}</div></a>`}
+function vKelas(id){const c=cls(id);if(!c||!c.aktif)return msg('Kelas tidak ditemukan','Kelas ini mungkin sudah tidak aktif.','#/');const s=sisa(c);
+ return `<div class="wrap narrow"><a class="back" href="#/">Kembali ke jadwal</a><h1>${esc(c.nama)}</h1><p>${esc(c.deskripsi)}</p>
+ <dl class="kv panel"><dt>Instruktur</dt><dd>${esc(c.instruktur)}</dd><dt>Waktu</dt><dd>${fDT(c.start)} sampai ${fT(c.end)}</dd><dt>Lokasi</dt><dd>${esc(c.lokasi)}</dd><dt>Harga</dt><dd>${rp(c.harga)} per orang</dd><dt>Kursi</dt><dd>${s>0?`Sisa ${s} dari ${c.kuota}`:'Penuh'}</dd></dl>
+ ${s>0?`<a class="btn" href="#/daftar/${c.id}">Daftar kelas ini</a>`:'<span class="badge b-x">Penuh</span>'}</div>`}
+
+/* ===== Pendaftaran ===== */
+let curC=null;
+function vDaftar(id){const c=cls(id);if(!c||!c.aktif)return msg('Kelas tidak ditemukan','Kelas ini mungkin sudah tidak aktif.','#/');
+ const s=sisa(c);if(s<1)return msg('Kelas penuh','Kuota kelas ini sudah habis. Lihat kelas lain di jadwal.','#/');curC=c;post=updTot;
+ return `<div class="wrap narrow"><a class="back" href="#/kelas/${c.id}">Kembali</a><h1>Daftar ${esc(c.nama)}</h1><p class="mut">${fDT(c.start)}. Sisa ${s} kursi.</p>
+ <label>Nama lengkap<input id="fn" value="${esc(prof().nama)}"></label><label>Nomor WhatsApp<input id="fw" inputmode="tel" value="${esc(prof().wa)}" placeholder="08xxxxxxxxxx"></label>
+ <label>Catatan (opsional)<textarea id="fc"></textarea></label>
+ <h3>Ajak teman</h3><p class="mut">Teman tidak perlu punya akun. Cukup isi nama dan WhatsApp.</p><div id="friends"></div>
+ <button class="btn ghost sm" onclick="addFr()">Tambah teman</button>
+ <div class="total"><span id="ju"></span><span id="tot"></span></div><button class="btn" onclick="submitB('${c.id}')">Buat booking</button></div>`}
+function addFr(){if($$('.fr').length+2>sisa(curC))return toast('Kursi tidak cukup untuk menambah teman');
+ const d=document.createElement('div');d.className='fr';d.innerHTML='<input class="n" placeholder="Nama teman"><input class="w" inputmode="tel" placeholder="WhatsApp teman"><button class="lnk" onclick="this.parentNode.remove();updTot()">Hapus</button>';$('#friends').append(d);updTot()}
+function updTot(){const n=1+$$('.fr').length;$('#ju').textContent=n+' peserta';$('#tot').textContent=rp(n*curC.harga)}
+const okWa=w=>/^(\+62|62|0)8\d{7,12}$/.test(w.replace(/[\s-]/g,''));
+function submitB(cid){sweep();const c=cls(cid),nm=$('#fn').value.trim(),wa=$('#fw').value.trim();
+ if(!nm)return toast('Nama lengkap wajib diisi');if(!okWa(wa))return toast('Nomor WhatsApp belum benar, contoh 08123456789');
+ const ps=[{nama:nm,wa,pemesan:true}];
+ for(const f of $$('.fr')){const n=f.querySelector('.n').value.trim(),w=f.querySelector('.w').value.trim();if(!n||!okWa(w))return toast('Lengkapi nama dan WhatsApp semua teman, atau hapus barisnya');ps.push({nama:n,wa:w,pemesan:false})}
+ if(db.bookings.some(b=>b.email===me.email&&b.cid===cid&&['WAITLISTED','CONFIRMED'].includes(b.status)))return toast('Kamu sudah punya booking aktif untuk kelas ini');
+ if(sisa(c)<ps.length)return toast('Kursi tidak cukup. Sisa '+sisa(c));
+ const b={id:uid(),kode:'PG-'+uid().slice(0,5).toUpperCase(),email:me.email,pemesan:me.nama,cid,jumlah:ps.length,total:ps.length*c.harga,status:'WAITLISTED',catatan:$('#fc').value.trim(),peserta:ps,bukti:'',expires:Date.now()+db.settings.jam*36e5,at:Date.now()};
+ db.bookings.push(b);addMsg(b.id,'system','Booking dibuat dengan status Waitlisted. Selesaikan transfer sebelum batas waktu, lalu kirim bukti di sini.');save();location.hash='#/booking/'+b.id}
+
+function canSee(b){return b&&(isAdmin()||b.email===me.email)}
+function vBooking(id){const b=bk(id);if(!canSee(b))return msg('Booking tidak ditemukan','Cek kembali daftar booking kamu.','#/booking-saya');const c=cls(b.cid),w=b.status==='WAITLISTED';
+ return `<div class="wrap narrow"><a class="back" href="#/booking-saya">Booking Saya</a><h1>${esc(c.nama)}</h1><p>${badge(b.status)} Kode booking <b>${b.kode}</b></p>
+ ${w?`<div class="panel"><h3>Instruksi transfer</h3><p>${esc(db.settings.instruksi)}</p><dl class="kv"><dt>Nominal</dt><dd><b>${rp(b.total)}</b></dd><dt>Rekening</dt><dd>${esc(db.settings.bank)}</dd><dt>Berita transfer</dt><dd>${b.kode}</dd><dt>Batas waktu</dt><dd>${fDT(b.expires)}</dd></dl></div>`:''}
+ ${b.status==='CONFIRMED'?'<div class="panel"><b>Pembayaran sudah dikonfirmasi admin.</b> Sampai jumpa di kelas!</div>':''}
+ <div class="panel"><h3>Peserta (${b.jumlah})</h3>${b.peserta.map(p=>`<p>${esc(p.nama)} <span class="mut">${esc(p.wa)}${p.pemesan?', pemesan':''}</span></p>`).join('')}<p class="mut">${fDT(c.start)} di ${esc(c.lokasi)}. Total ${rp(b.total)}</p></div>
+ ${b.bukti?`<div class="panel"><h3>Bukti transfer</h3><img class="proof" src="${b.bukti}" alt="Bukti transfer"></div>`:''}
+ <div class="acts">${w&&!isAdmin()?`<label class="btn ghost" style="margin:0">Unggah bukti transfer<input type="file" accept="image/*" hidden onchange="upBukti('${b.id}',this)"></label>`:''}
+ <a class="btn" href="#/${isAdmin()?'admin/':''}chat/${b.id}">Chat admin</a>${w&&!isAdmin()?`<button class="btn red" onclick="cancelB('${b.id}')">Batalkan</button>`:''}</div></div>`}
+async function upBukti(id,inp){if(!inp.files[0])return;const b=bk(id),d=await bukti(inp.files[0]);b.bukti=d;addMsg(id,'user','Bukti transfer diunggah.',d);save();toast('Bukti terkirim ke admin');route()}
+function cancelB(id){if(!confirm('Batalkan booking ini? Kursi akan dilepas.'))return;const b=bk(id);b.status='CANCELLED';addMsg(id,'system','Booking dibatalkan oleh pemesan.');save();route()}
+function vMine(){const l=db.bookings.filter(b=>b.email===me.email).sort((a,b)=>b.at-a.at);
+ return `<div class="wrap narrow"><h1>Booking Saya</h1>${l.map(b=>{const c=cls(b.cid);return `<a class="cl" href="#/booking/${b.id}"><b>${esc(c.nama)}</b> ${badge(b.status)}<br><small>${fDT(c.start)}</small><br><small>${b.jumlah} peserta: ${b.peserta.map(p=>esc(p.nama)).join(', ')}. Total ${rp(b.total)}</small></a>`}).join('')||'<p class="mut">Belum ada booking. Pilih kelas di jadwal untuk mulai.</p>'}</div>`}
+
+/* ===== Chat ===== */
+const tUn=(bid,adm)=>db.messages.filter(m=>m.bid===bid&&(adm?(m.tipe==='user'&&!m.rA):(m.tipe!=='user'&&!m.rU))).length;
+function vThreads(adm){let l=db.bookings.filter(b=>adm||b.email===me.email);if(adm&&cf)l=l.filter(b=>b.status===cf);
+ const last=b=>Math.max(b.at,...db.messages.filter(m=>m.bid===b.id).map(m=>m.at));l.sort((a,b)=>last(b)-last(a));
+ const h=l.map(b=>{const ms=db.messages.filter(m=>m.bid===b.id),m=ms[ms.length-1],u=tUn(b.id,adm);
+  return `<a class="cl" href="#/${adm?'admin/':''}chat/${b.id}"><b>${b.kode}</b> ${esc(cls(b.cid).nama)} ${badge(b.status)}${u?`<span class="dot">${u}</span>`:''}<br><small>${adm?esc(b.pemesan)+': ':''}${esc(m?(m.isi||'Foto'):'').slice(0,80)}</small></a>`}).join('')||'<p class="mut">Belum ada percakapan. Chat muncul setelah ada booking.</p>';
+ return adm?(`<div class="chips"><select style="width:auto" onchange="cf=this.value;route()"><option value="">Semua status</option>${Object.keys(ST).map(s=>`<option ${cf===s?'selected':''} value="${s}">${ST[s][0]}</option>`).join('')}</select></div>`+h):`<div class="wrap narrow"><h1>Chat</h1>${h}</div>`}
+function msgHtml(m,adm){const mine=adm?m.tipe==='admin':m.tipe==='user';
+ return `<div class="m ${m.tipe==='system'?'sys':mine?'me':''}">${esc(m.isi)}${m.img?`<img src="${m.img}" alt="Foto">`:''}<small>${m.tipe==='system'?'Pesan sistem, ':m.tipe==='admin'&&!adm?'Admin, ':''}${fT(m.at)}</small></div>`}
+let chatCtx={id:'',adm:false};
+function refreshMsgs(){const el=$('#msgs');if(!el)return;db.messages.filter(m=>m.bid===chatCtx.id&&(chatCtx.adm?m.tipe==='user':m.tipe!=='user')&&!(chatCtx.adm?m.rA:m.rU)).forEach(m=>chatCtx.adm?m.rA=1:m.rU=1);save();
+ el.innerHTML=db.messages.filter(m=>m.bid===chatCtx.id).map(m=>msgHtml(m,chatCtx.adm)).join('');el.scrollTop=el.scrollHeight;nav()}
+function vChat(id,adm){const b=bk(id);if(!canSee(b))return msg('Chat tidak ditemukan','Cek kembali daftar chat kamu.','#/chat');
+ chatCtx={id,adm};pimg='';post=refreshMsgs;
+ return `<div class="${adm?'':'wrap narrow'}"><a class="back" href="#/${adm?'admin/chat':'chat'}">Semua chat</a><h2>${b.kode}: ${esc(cls(b.cid).nama)}</h2>
+ <p>${badge(b.status)} ${esc(b.pemesan)}, ${b.jumlah} peserta, ${rp(b.total)} ${adm&&b.status==='WAITLISTED'?`<button class="btn sm" onclick="setSt('${id}','CONFIRMED')">Konfirmasi Pembayaran</button>`:''}</p>
+ <div id="msgs"></div><div class="send"><label class="btn ghost sm" style="margin:0" id="att">Foto<input type="file" accept="image/*" hidden onchange="pick(this)"></label>
+ <input type="text" id="mt" placeholder="Tulis pesan" onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn" onclick="sendMsg()">Kirim</button></div></div>`}
+async function pick(i){if(!i.files[0])return;pimg=await bukti(i.files[0]);$('#att').firstChild.textContent='Foto terlampir'}
+function sendMsg(){const t=$('#mt').value.trim();if(!t&&!pimg)return;const {id,adm}=chatCtx;
+ addMsg(id,adm?'admin':'user',t,pimg);if(!adm&&pimg&&!bk(id).bukti)bk(id).bukti=pimg;pimg='';save();
+ $('#mt').value='';$('#att').firstChild.textContent='Foto';refreshMsgs()}
+
+/* ===== Admin ===== */
+const TABS=[['ringkasan','Ringkasan'],['kelas','Kelas'],['booking','Booking'],['peserta','Peserta'],['chat','Chat'],['pengaturan','Pengaturan']];
+function vAdmin(t='ringkasan',x){
+ const body={ringkasan:aDash,kelas:aKelas,booking:aBook,peserta:aPes,chat:()=>x?vChat(x,true):vThreads(true),pengaturan:aSet}[t];if(!body)return msg('Halaman tidak ada','Pilih menu admin yang tersedia.','#/admin');
+ return `<div class="wrap"><h1>Panel Admin</h1><div class="tabs">${TABS.map(([k,l])=>`<a class="${k===t?'on':''}" href="#/admin/${k}">${l}</a>`).join('')}</div>${body()}</div>`}
+function aDash(){const W=db.bookings.filter(b=>b.status==='WAITLISTED'),C=db.bookings.filter(b=>b.status==='CONFIRMED');
+ const nx=db.classes.filter(c=>c.aktif&&c.start>Date.now()).sort((a,b)=>a.start-b.start)[0];
+ return `<div class="stats"><div><b>${W.length}</b>Waitlisted</div><div><b>${C.length}</b>Confirmed</div><div><b>${rp(C.reduce((a,b)=>a+b.total,0))}</b>Pendapatan terkonfirmasi</div><div><b>${nx?esc(nx.nama):'-'}</b>${nx?fDT(nx.start):'Belum ada kelas'}</div></div>
+ <button class="btn ghost sm" onclick="sweep();route();toast('Booking kedaluwarsa sudah diperiksa')">Periksa booking kedaluwarsa</button>
+ <h3 style="margin-top:24px">Riwayat aksi admin</h3>${db.audit.slice(0,10).map(a=>`<p class="mut">${fDT(a.at)}: ${esc(a.by)} ${esc(a.aksi)}</p>`).join('')||'<p class="mut">Belum ada aksi.</p>'}`}
+function aKelas(){return `<button class="btn sm" onclick="kForm()">Tambah kelas</button><div class="tw"><table><tr><th>Kelas</th><th>Waktu</th><th>Harga</th><th>Terisi</th><th></th></tr>
+ ${db.classes.map(c=>`<tr><td><b>${esc(c.nama)}</b><br><small>${esc(c.instruktur)}</small> ${c.aktif?'':'<span class="badge b-x">Nonaktif</span>'}</td><td>${fDT(c.start)}</td><td>${rp(c.harga)}</td><td>${used(c.id)}/${c.kuota}</td><td><button class="btn ghost sm" onclick="kForm('${c.id}')">Ubah</button> <button class="lnk" onclick="kDel('${c.id}')">Hapus</button></td></tr>`).join('')}</table></div>`}
+function kForm(id){const c=cls(id)||{nama:'',jenis:'',instruktur:'',deskripsi:'',lokasi:'Pendopo Utama',harga:100000,kuota:10,aktif:true,start:Date.now()+864e5,end:Date.now()+864e5+72e5};
+ const f=(l,i,v,t='text')=>`<label>${l}<input id="k${i}" type="${t}" value="${esc(v)}"></label>`;
+ modal(`<h2>${id?'Ubah':'Tambah'} kelas</h2>${f('Nama kelas','n',c.nama)}${f('Jenis (mis. Tari, Musik)','j',c.jenis)}${f('Instruktur','i',c.instruktur)}<label>Deskripsi<textarea id="kd">${esc(c.deskripsi)}</textarea></label>
+ ${f('Mulai','s',toLocal(c.start),'datetime-local')}${f('Selesai','e',toLocal(c.end),'datetime-local')}${f('Lokasi','l',c.lokasi)}${f('Harga per orang (Rp)','h',c.harga,'number')}${f('Kuota','q',c.kuota,'number')}
+ <label><input type="checkbox" id="ka" style="display:inline;width:auto" ${c.aktif?'checked':''}> Aktif (tampil di jadwal)</label><button class="btn" onclick="kSave('${id||''}')">Simpan kelas</button>`)}
+function kSave(id){const v=i=>$('#k'+i).value.trim(),o={nama:v('n'),jenis:v('j')||'Lainnya',instruktur:v('i'),deskripsi:$('#kd').value.trim(),start:new Date(v('s')).getTime(),end:new Date(v('e')).getTime(),lokasi:v('l'),harga:+v('h'),kuota:+v('q'),aktif:$('#ka').checked};
+ if(!o.nama||isNaN(o.start)||isNaN(o.end)||o.end<=o.start||!(o.harga>=0)||!(o.kuota>0))return toast('Lengkapi nama, waktu (selesai setelah mulai), harga, dan kuota');
+ if(id){Object.assign(cls(id),o);aud('mengubah kelas',o.nama)}else{db.classes.push({id:uid(),...o});aud('menambah kelas',o.nama)}save();closeM();route()}
+function kDel(id){const c=cls(id);if(db.bookings.some(b=>b.cid===id)){if(!confirm('Kelas sudah punya booking, jadi hanya dinonaktifkan. Lanjut?'))return;c.aktif=false}else{if(!confirm('Hapus kelas ini?'))return;db.classes=db.classes.filter(x=>x.id!==id)}aud('menghapus/menonaktifkan kelas',c.nama);save();route()}
+function aBook(){let l=db.bookings.filter(b=>(!bf.c||b.cid===bf.c)&&(!bf.s||b.status===bf.s)&&(!bf.q||(b.kode+b.pemesan+b.peserta.map(p=>p.nama).join()).toLowerCase().includes(bf.q.toLowerCase()))).sort((a,b)=>b.at-a.at);
+ return `<div class="chips"><select style="width:auto" onchange="bf.c=this.value;route()"><option value="">Semua kelas</option>${db.classes.map(c=>`<option value="${c.id}" ${bf.c===c.id?'selected':''}>${esc(c.nama)}</option>`).join('')}</select>
+ <select style="width:auto" onchange="bf.s=this.value;route()"><option value="">Semua status</option>${Object.keys(ST).map(s=>`<option value="${s}" ${bf.s===s?'selected':''}>${ST[s][0]}</option>`).join('')}</select>
+ <input style="width:180px" placeholder="Cari nama atau kode" value="${esc(bf.q)}" onchange="bf.q=this.value;route()"></div>
+ <div class="tw"><table><tr><th>Kode</th><th>Pemesan</th><th>Kelas</th><th>Peserta</th><th>Total</th><th>Status</th><th></th></tr>
+ ${l.map(b=>`<tr><td>${b.kode}</td><td>${esc(b.pemesan)}<br><small>${esc(b.email)}</small></td><td>${esc(cls(b.cid).nama)}</td><td>${b.jumlah}</td><td>${rp(b.total)}</td><td>${badge(b.status)}</td><td><button class="btn ghost sm" onclick="bDet('${b.id}')">Detail</button></td></tr>`).join('')||'<tr><td colspan="7" class="mut">Tidak ada booking yang cocok.</td></tr>'}</table></div>`}
+function bDet(id){const b=bk(id);modal(`<h2>${b.kode} ${badge(b.status)}</h2><dl class="kv"><dt>Pemesan</dt><dd>${esc(b.pemesan)} (${esc(b.email)})</dd><dt>Kelas</dt><dd>${esc(cls(b.cid).nama)}</dd><dt>Total</dt><dd>${rp(b.total)}</dd><dt>Batas transfer</dt><dd>${fDT(b.expires)}</dd>${b.catatan?`<dt>Catatan</dt><dd>${esc(b.catatan)}</dd>`:''}${b.confirmedBy?`<dt>Dikonfirmasi</dt><dd>${esc(b.confirmedBy)}, ${fDT(b.confirmedAt)}</dd>`:''}</dl>
+ <h3 style="margin-top:14px">Peserta</h3>${b.peserta.map(p=>`<p>${esc(p.nama)} <span class="mut">${esc(p.wa)}</span></p>`).join('')}${b.bukti?`<h3>Bukti transfer</h3><img class="proof" src="${b.bukti}" alt="Bukti transfer">`:'<p class="mut">Belum ada bukti transfer.</p>'}
+ <div class="acts">${b.status!=='CONFIRMED'&&b.status==='WAITLISTED'?`<button class="btn" onclick="setSt('${id}','CONFIRMED')">Konfirmasi</button>`:''}${['WAITLISTED','CONFIRMED'].includes(b.status)?`<button class="btn red" onclick="setSt('${id}','CANCELLED')">Batalkan</button>`:''}${b.status!=='WAITLISTED'?`<button class="btn ghost" onclick="setSt('${id}','WAITLISTED')">Kembalikan ke Waitlisted</button>`:''}<a class="btn ghost" href="#/admin/chat/${id}" onclick="closeM()">Chat</a></div>`)}
+function setSt(id,s){const b=bk(id);
+ if(s==='WAITLISTED'&&['CANCELLED','EXPIRED'].includes(b.status)&&sisa(cls(b.cid))<b.jumlah)return toast('Kuota kelas tidak cukup');
+ if(!confirm('Ubah status '+b.kode+' menjadi '+ST[s][0]+'?'))return;
+ b.status=s;if(s==='CONFIRMED'){b.confirmedBy=me.email;b.confirmedAt=Date.now()}if(s==='WAITLISTED')b.expires=Date.now()+db.settings.jam*36e5;
+ aud('mengubah '+b.kode+' ke '+ST[s][0]);
+ addMsg(id,'system',{CONFIRMED:'Pembayaran dikonfirmasi, sampai jumpa di kelas!',CANCELLED:'Booking dibatalkan oleh admin.',WAITLISTED:'Booking dikembalikan ke Waitlisted. Selesaikan transfer sebelum batas waktu.'}[s]);
+ save();closeM();route();toast('Status diubah ke '+ST[s][0])}
+function aPes(){pc=pc||db.classes[0]?.id;const c=cls(pc);if(!c)return '<p class="mut">Belum ada kelas.</p>';
+ const rows=db.bookings.filter(b=>b.cid===pc&&(pall?b.status!=='CANCELLED'&&b.status!=='EXPIRED':b.status==='CONFIRMED')).flatMap(b=>b.peserta.map(p=>({...p,b})));
+ post=()=>{window.pRows=rows};
+ return `<div class="chips"><select style="width:auto" onchange="pc=this.value;route()">${db.classes.map(x=>`<option value="${x.id}" ${pc===x.id?'selected':''}>${esc(x.nama)}</option>`).join('')}</select>
+ <label style="margin:0;font-weight:400"><input type="checkbox" style="display:inline;width:auto" ${pall?'checked':''} onchange="pall=this.checked?1:0;route()"> Tampilkan juga yang Waitlisted</label><button class="btn sm" onclick="csv()">Ekspor CSV</button></div>
+ <div class="tw"><table><tr><th>Nama</th><th>WhatsApp</th><th>Booking</th><th>Status</th></tr>${rows.map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(r.wa)}</td><td>${r.b.kode}</td><td>${badge(r.b.status)}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Belum ada peserta untuk filter ini.</td></tr>'}</table></div>`}
+function csv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',r=(window.pRows||[]).map(x=>[x.nama,x.wa,x.b.kode,x.b.status].map(q).join(','));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffNama,WhatsApp,Kode,Status\n'+r.join('\n')],{type:'text/csv'}));a.download='peserta-'+cls(pc).nama.replace(/\s+/g,'-')+'.csv';a.click()}
+function aSet(){const s=db.settings;return `<div class="panel" style="max-width:560px"><label>Info rekening bank<input id="sb" value="${esc(s.bank)}"></label><label>Batas waktu transfer (jam)<input id="sj" type="number" min="1" value="${s.jam}"></label><label>Teks instruksi pembayaran<textarea id="si">${esc(s.instruksi)}</textarea></label><button class="btn" onclick="sSave()">Simpan pengaturan</button></div>`}
+function sSave(){const j=+$('#sj').value;if(!(j>=1))return toast('Batas waktu minimal 1 jam');db.settings={bank:$('#sb').value.trim(),jam:j,instruksi:$('#si').value.trim()};aud('mengubah pengaturan');save();toast('Pengaturan disimpan')}
+
+/* ===== Navigasi, akun, dan bagian halaman ===== */
+function go(id){if(!/^#\/?$/.test(location.hash)){location.hash='#/';setTimeout(()=>go(id),80);return}
+ if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function toggleMenu(e){e.stopPropagation();const m=$('#mn');m.hidden=!m.hidden}
+document.addEventListener('click',()=>{const m=$('#mn');if(m)m.hidden=true});
+const prof=()=>{db.profiles=db.profiles||{};return db.profiles[me.email]||{nama:me.nama,wa:'',tampil:true}};
+function vAkun(){const p=prof(),n=db.bookings.filter(b=>b.email===me.email&&b.status==='CONFIRMED').length;
+ return `<div class="wrap narrow"><h1>Pengaturan Akun</h1>
+ <div class="panel"><dl class="kv"><dt>Email</dt><dd>${esc(me.email)}<br><small class="mut">Masuk lewat akun Google</small></dd><dt>Peran</dt><dd>${isAdmin()?'Admin':'Peserta'}</dd><dt>Kelas diikuti</dt><dd>${n}</dd></dl></div>
+ <label>Nama<input id="an" value="${esc(p.nama)}"></label><label>Nomor WhatsApp<input id="aw" inputmode="tel" value="${esc(p.wa)}" placeholder="08xxxxxxxxxx"></label>
+ <label style="font-weight:400"><input type="checkbox" id="at" style="display:inline;width:auto" ${p.tampil?'checked':''}> Tampilkan namaku di daftar Sahabat Pendopo</label>
+ <div class="acts"><button class="btn" onclick="saveAkun()">Simpan perubahan</button>${isAdmin()?'<a class="btn ghost" href="#/admin">Panel Admin</a>':'<a class="btn ghost" href="#/booking-saya">Booking Saya</a><a class="btn ghost" href="#/chat">Chat</a>'}<button class="btn red" onclick="logout()">Keluar</button></div></div>`}
+function saveAkun(){const n=$('#an').value.trim(),w=$('#aw').value.trim();if(!n)return toast('Nama tidak boleh kosong');if(w&&!okWa(w))return toast('Nomor WhatsApp belum benar');
+ db.profiles=db.profiles||{};db.profiles[me.email]={nama:n,wa:w,tampil:$('#at').checked};me.nama=n;localStorage.pg_user=JSON.stringify(me);save();nav();toast('Perubahan disimpan')}
+
+const secCara=()=>`<section class="wrap" id="cara"><h2>Cara bergabung</h2><ol class="steps">${[['Masuk dengan Google','Klik tombol masuk di pojok atas. Tidak perlu membuat password.'],['Pilih kelas dan daftar','Buka jadwal, pilih kelas, lalu isi data. Mau ajak teman? Tambahkan mereka dalam satu booking.'],['Transfer sesuai nominal','Status awal booking adalah Waitlisted. Transfer sebelum batas waktu, lalu kirim bukti lewat chat.'],['Tunggu konfirmasi admin','Setelah pembayaran dicek, statusmu menjadi Confirmed dan kursi aman. Sampai jumpa di pendopo!']].map(([t,d])=>`<li><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol><p class="mut">Ada pertanyaan? Klik tombol WhatsApp di pojok kanan bawah.</p></section>`;
+
+const BASE=[['Ayu Prameswari',18,5],['Dimas Arya',15,4],['Laras Setiawati',13,4],['Bayu Nugroho',11,3],['Rina Kusuma',10,3],['Tika Anggraini',9,2],['Wahyu Hidayat',8,2],['Maya Lestari',7,2],['Gilang Pratama',6,1],['Sekar Ayu',5,1]]; // data contoh
+let tm=0;
+const mask=n=>{const a=n.trim().split(/\s+/);return a[0]+(a[1]?' '+a[1][0]+'.':'')};
+function topList(){const m={},now=new Date();BASE.forEach(([n,a,b])=>m[n]={n,c:tm?b:a});
+ db.bookings.filter(b=>b.status==='CONFIRMED').forEach(b=>{const c=cls(b.cid),p=(db.profiles||{})[b.email];if(!c||(p&&!p.tampil))return;
+  const d=new Date(c.start);if(tm&&(d.getMonth()!==now.getMonth()||d.getFullYear()!==now.getFullYear()))return;
+  (m[b.email]=m[b.email]||{n:p?.nama||b.pemesan,c:0}).c++});
+ return Object.values(m).sort((a,b)=>b.c-a.c).slice(0,10)}
+function secSahabat(){const l=topList(),mx=l[0]?.c||1;
+ return `<section class="wrap" id="sahabat"><h2>Sahabat Pendopo</h2><p class="mut">Peserta yang paling sering hadir di kelas dan acara. Nama disingkat demi privasi.</p>
+ <div class="chips"><button class="chip ${tm?'':'on'}" onclick="tm=0;route()">Sepanjang waktu</button><button class="chip ${tm?'on':''}" onclick="tm=1;route()">Bulan ini</button></div>
+ <ol class="top">${l.map((x,i)=>`<li><span class="rk">${i+1}</span><div>${esc(mask(x.n))}<div class="bar" style="width:${Math.round(x.c/mx*100)}%"></div></div><b>${x.c} kelas</b></li>`).join('')||'<li class="mut">Belum ada data.</li>'}</ol></section>`}
+
+const GALERI=[['Latihan tari sore',''],['Kelas membatik',''],['Gamelan bersama',''],['Yoga pagi',''],['Ngobrol usai kelas',''],['Hasil karya peserta',''],['Workshop keramik',''],['Foto bersama','']]; // isi path foto asli, mis. 'foto/tari.jpg'
+const TONES=['#6B5A3A','#2F5A44','#8A6B3B','#4A3A28','#3F6A57','#7A5E34','#5A4630','#2A4B3A'];
+const secPeople=()=>`<section class="wrap" id="people"><h2>The People</h2><p class="mut">Wajah-wajah yang bikin pendopo selalu hangat.</p><div class="gal">${GALERI.map(([c,s],i)=>`<button onclick="foto(${i})" aria-label="${esc(c)}">${s?`<img src="${esc(s)}" alt="${esc(c)}" loading="lazy">`:`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;background:${TONES[i%8]}" aria-hidden="true"><circle cx="50" cy="40" r="15" fill="#ffffff44"/><path d="M20 100c0-22 13-34 30-34s30 12 30 34z" fill="#ffffff33"/></svg>`}<span>${esc(c)}</span></button>`).join('')}</div></section>`;
+function foto(i){const [c,s]=GALERI[i];modal(`${s?`<img class="proof" style="max-height:70vh;margin:0 auto" src="${esc(s)}" alt="${esc(c)}">`:'<p class="mut">Foto belum diisi. Ganti path gambar di daftar GALERI pada kode.</p>'}<h3 style="margin-top:12px">${esc(c)}</h3><button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
+
+const ARTIKEL=[
+['Yoga','Mengapa pendopo cocok untuk berlatih yoga','12 Des 2026','Atap tinggi, lantai kayu, dan angin dari taman membuat pendopo terasa lapang.','Pendopo dirancang terbuka agar udara mengalir. Itu sebabnya napas terasa lebih ringan saat berlatih di sini.\n\nLantai kayunya hangat dan stabil, cocok untuk pose berdiri maupun duduk. Bawa matras sendiri, atau pinjam di tempat.'],
+['Gamelan','Tiga alat gamelan yang ramah untuk pemula','5 Des 2026','Saron, bonang, dan kendang: mulai dari mana dan apa yang dilatih.','Saron paling mudah dimulai karena polanya jelas. Bonang melatih pendengaran terhadap nada pengiring. Kendang mengatur tempo seluruh permainan.\n\nDi kelas Gamelan Dasar kamu akan mencoba ketiganya sebelum bermain satu gending sederhana bersama.'],
+['Batik','Merawat kain batik buatan sendiri','28 Nov 2026','Cara mencuci dan menyimpan batik tulis agar warnanya awet.','Cuci dengan tangan memakai sabun lembut, jangan diperas keras, dan keringkan di tempat teduh.\n\nSimpan kain dilipat longgar, jauh dari sinar matahari langsung. Hindari kamper karena bisa mengubah warna.'],
+['Tari','Postur tari Jawa: dasar yang sering terlewat','20 Nov 2026','Mengapa kelas pertama banyak membahas cara berdiri.','Hampir semua gerak tari Jawa berangkat dari sikap tubuh: bahu rileks, lutut sedikit ditekuk, pandangan tenang.\n\nLatihan postur sederhana ini juga baik untuk keseharian, terutama bagi yang banyak duduk.']]; // artikel contoh, ganti sesuai kebutuhan
+const secArtikel=()=>`<section class="wrap" id="artikel"><h2>Artikel</h2>${ARTIKEL.map((a,i)=>`<button class="cl" onclick="artikel(${i})"><span class="badge b-x">${a[0]}</span> <small>${a[2]}</small><h3 style="margin:6px 0 2px">${esc(a[1])}</h3><span class="mut">${esc(a[3])}</span></button>`).join('')}</section>`;
+function artikel(i){const a=ARTIKEL[i];modal(`<small class="mut">${a[0]}, ${a[2]}</small><h2>${esc(a[1])}</h2>${a[4].split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}<button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
+
+/* ===== Widget WhatsApp ===== */
+function waT(){const p=$('#wap');p.hidden=!p.hidden;if(!p.hidden){if(me&&!$('#wan').value)$('#wan').value=me.nama;$('#wan').focus()}}
+function waSend(){const n=$('#wan').value.trim(),m=$('#wam').value.trim();if(!n||!m)return toast('Isi nama dan pesan dulu');
+ window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Halo Pendopo Gading, saya '+n+'.\n'+m),'_blank','noopener')}
+
+route();
+</script>
+</body>
+</html>
