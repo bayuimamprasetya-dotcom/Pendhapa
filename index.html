@@ -67,6 +67,17 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln);vertical
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tk);color:var(--pp);padding:10px 18px;border-radius:8px;display:none;z-index:30}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.back{display:inline-block;margin-bottom:14px;color:var(--mu)}
 #app{padding-bottom:30px}
+@media(max-width:640px){
+ nav{gap:4px;padding:9px 12px}nav .brand{width:100%;font-size:1.2rem}nav a.l,nav button{padding:7px 8px;font-size:.84rem}.um{margin-left:auto}
+ .hero{padding:34px 16px 0}.hero .in{gap:12px}.hero svg{max-width:270px}
+ .wrap{padding:26px 16px 42px}.row{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:18px 0}.row .right{grid-column:2;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row .right b{font-size:1rem}.date b{font-size:1.45rem}
+ .fr{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;background:#f1ebda;border-radius:8px}.fr input{min-width:0}.total{font-size:1.15rem}.kv{grid-template-columns:100px minmax(0,1fr);gap:6px 10px;overflow-wrap:anywhere}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{min-width:0;overflow-wrap:anywhere}.stats b{font-size:1.35rem}.tabs{margin-right:-16px;padding-right:16px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:first-child{grid-column:span 2;grid-row:span 1;aspect-ratio:1.45}
+ #msgs{height:56vh;padding:10px}.send{flex-wrap:wrap}.send input[type=text]{flex:1 1 55%;min-width:0}.send .btn{flex:1}.tw{margin-right:-16px}table{min-width:650px}
+ #wa{right:12px;bottom:12px}#wab{width:54px;height:54px}
+}
+@media(max-width:380px){nav a.l{font-size:.78rem;padding:6px}.chips input[type=date]{width:100%}.stats{grid-template-columns:1fr}}
 nav .um{position:relative}#mn{position:absolute;right:0;top:112%;background:var(--pp);border-radius:8px;min-width:200px;box-shadow:0 8px 24px #0005;padding:6px}
 #mn a,#mn button{display:block;width:100%;text-align:left;color:var(--tk);text-decoration:none;padding:9px 12px;border-radius:6px}#mn a:hover,#mn button:hover{background:var(--iv)}
 .steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;margin:12px 0}.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px}
@@ -87,7 +98,6 @@ button.cl{width:100%;text-align:left;background:none;border:0;border-top:1px sol
 </style>
 </head>
 <body>
-<div class="demo">Mode demo: data tersimpan di browser ini saja. Buka di dua tab (peserta dan admin) untuk mencoba chat.</div>
 <nav id="nav"></nav>
 <main id="app"></main>
 <div id="modal"></div><div id="toast"></div>
@@ -118,7 +128,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 function seed(){
  const d=(n,h)=>{const x=new Date();x.setDate(x.getDate()+n);x.setHours(h,0,0,0);return x.getTime()};
  const k=(id,nama,jenis,ins,n,h,dur,lok,harga,kuota,desk)=>({id,nama,jenis,instruktur:ins,start:d(n,h),end:d(n,h+dur),lokasi:lok,harga,kuota,aktif:true,deskripsi:desk});
- return{classes:[
+ return{content:{heroTitle:'Belajar di bawah atap joglo.',heroText:'Pendopo Gading adalah ruang belajar dan berkumpul bergaya joglo, tempat kelas tari, batik, gamelan, yoga, dan keramik berlangsung. Suasananya hangat, pesertanya ramah, dan pemula selalu disambut.',articles:null,gallery:null},classes:[
   k('c1','Tari Jawa Klasik','Tari','Ibu Sekar Wulan',3,16,2,'Pendopo Utama',150000,12,'Belajar gerak dasar tari Jawa: sikap tubuh, tempo, dan ekspresi. Cocok untuk pemula, selendang disediakan.'),
   k('c2','Membatik Tulis untuk Pemula','Kerajinan','Pak Darmo',5,9,3,'Serambi Timur',225000,8,'Dari mencanting sampai pewarnaan. Setiap peserta membawa pulang satu kain karyanya sendiri.'),
   k('c3','Gamelan Dasar','Musik','Mas Bayu',7,19,2,'Pendopo Utama',120000,10,'Kenalan dengan saron, bonang, dan kendang, lalu main satu gending sederhana bersama.'),
@@ -187,8 +197,8 @@ function vHome(){
  const up=db.classes.filter(c=>c.aktif&&c.end>Date.now()).sort((a,b)=>a.start-b.start);
  const jn=[...new Set(up.map(c=>c.jenis))];
  const list=up.filter(c=>(fj==='Semua'||c.jenis===fj)&&(!fd||toLocal(c.start).slice(0,10)===fd));
- return `<section class="hero"><div class="in"><div><h1>Belajar di bawah atap joglo.</h1>
- <p>Pendopo Gading adalah ruang belajar dan berkumpul bergaya joglo, tempat kelas tari, batik, gamelan, yoga, dan keramik berlangsung. Suasananya hangat, pesertanya ramah, dan pemula selalu disambut.</p>
+ return `<section class="hero"><div class="in"><div><h1>${esc(db.content?.heroTitle||'Belajar di bawah atap joglo.')}</h1>
+ <p>${esc(db.content?.heroText||'Pendopo Gading adalah ruang belajar dan berkumpul bergaya joglo, tempat kelas tari, batik, gamelan, yoga, dan keramik berlangsung. Suasananya hangat, pesertanya ramah, dan pemula selalu disambut.')}</p>
  <p><a class="btn" href="#jadwal" onclick="document.getElementById('jadwal').scrollIntoView({behavior:'smooth'});return false">Lihat jadwal</a></p></div>
  <svg viewBox="0 0 320 190" aria-hidden="true"><path d="M70 62L160 18l90 44-12 8-78-36-78 36z" fill="#A47E2C"/><path d="M14 112L160 44l146 68-18 12-128-58-128 58z" fill="#F1EBDA"/>
  <g fill="#C9B98F"><rect x="52" y="124" width="9" height="66"/><rect x="108" y="124" width="9" height="66"/><rect x="203" y="124" width="9" height="66"/><rect x="259" y="124" width="9" height="66"/></g><rect x="0" y="186" width="320" height="4" fill="#F1EBDA"/></svg></div></section>
@@ -235,6 +245,7 @@ function vBooking(id){const b=bk(id);if(!canSee(b))return msg('Booking tidak dit
  ${b.status==='CONFIRMED'?'<div class="panel"><b>Pembayaran sudah dikonfirmasi admin.</b> Sampai jumpa di kelas!</div>':''}
  <div class="panel"><h3>Peserta (${b.jumlah})</h3>${b.peserta.map(p=>`<p>${esc(p.nama)} <span class="mut">${esc(p.wa)}${p.pemesan?', pemesan':''}</span></p>`).join('')}<p class="mut">${fDT(c.start)} di ${esc(c.lokasi)}. Total ${rp(b.total)}</p></div>
  ${b.bukti?`<div class="panel"><h3>Bukti transfer</h3><img class="proof" src="${b.bukti}" alt="Bukti transfer"></div>`:''}
+ ${db.settings.cancelPolicy?`<p class="mut">Kebijakan pembatalan: ${esc(db.settings.cancelPolicy)}</p>`:''}
  <div class="acts">${w&&!isAdmin()?`<label class="btn ghost" style="margin:0">Unggah bukti transfer<input type="file" accept="image/*" hidden onchange="upBukti('${b.id}',this)"></label>`:''}
  <a class="btn" href="#/${isAdmin()?'admin/':''}chat/${b.id}">Chat admin</a>${w&&!isAdmin()?`<button class="btn red" onclick="cancelB('${b.id}')">Batalkan</button>`:''}</div></div>`}
 async function upBukti(id,inp){if(!inp.files[0])return;const b=bk(id),d=await bukti(inp.files[0]);b.bukti=d;addMsg(id,'user','Bukti transfer diunggah.',d);save();toast('Bukti terkirim ke admin');route()}
@@ -266,9 +277,9 @@ function sendMsg(){const t=$('#mt').value.trim();if(!t&&!pimg)return;const {id,a
  $('#mt').value='';$('#att').firstChild.textContent='Foto';refreshMsgs()}
 
 /* ===== Admin ===== */
-const TABS=[['ringkasan','Ringkasan'],['kelas','Kelas'],['booking','Booking'],['peserta','Peserta'],['chat','Chat'],['pengaturan','Pengaturan']];
+const TABS=[['ringkasan','Ringkasan'],['kelas','Kelas'],['booking','Booking'],['peserta','Peserta'],['chat','Chat'],['konten','Konten'],['pengaturan','Pengaturan']];
 function vAdmin(t='ringkasan',x){
- const body={ringkasan:aDash,kelas:aKelas,booking:aBook,peserta:aPes,chat:()=>x?vChat(x,true):vThreads(true),pengaturan:aSet}[t];if(!body)return msg('Halaman tidak ada','Pilih menu admin yang tersedia.','#/admin');
+ const body={ringkasan:aDash,kelas:aKelas,booking:aBook,peserta:aPes,chat:()=>x?vChat(x,true):vThreads(true),konten:aContent,pengaturan:aSet}[t];if(!body)return msg('Halaman tidak ada','Pilih menu admin yang tersedia.','#/admin');
  return `<div class="wrap"><h1>Panel Admin</h1><div class="tabs">${TABS.map(([k,l])=>`<a class="${k===t?'on':''}" href="#/admin/${k}">${l}</a>`).join('')}</div>${body()}</div>`}
 function aDash(){const W=db.bookings.filter(b=>b.status==='WAITLISTED'),C=db.bookings.filter(b=>b.status==='CONFIRMED');
  const nx=db.classes.filter(c=>c.aktif&&c.start>Date.now()).sort((a,b)=>a.start-b.start)[0];
@@ -310,8 +321,16 @@ function aPes(){pc=pc||db.classes[0]?.id;const c=cls(pc);if(!c)return '<p class=
  <div class="tw"><table><tr><th>Nama</th><th>WhatsApp</th><th>Booking</th><th>Status</th></tr>${rows.map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(r.wa)}</td><td>${r.b.kode}</td><td>${badge(r.b.status)}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Belum ada peserta untuk filter ini.</td></tr>'}</table></div>`}
 function csv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',r=(window.pRows||[]).map(x=>[x.nama,x.wa,x.b.kode,x.b.status].map(q).join(','));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffNama,WhatsApp,Kode,Status\n'+r.join('\n')],{type:'text/csv'}));a.download='peserta-'+cls(pc).nama.replace(/\s+/g,'-')+'.csv';a.click()}
-function aSet(){const s=db.settings;return `<div class="panel" style="max-width:560px"><label>Info rekening bank<input id="sb" value="${esc(s.bank)}"></label><label>Batas waktu transfer (jam)<input id="sj" type="number" min="1" value="${s.jam}"></label><label>Teks instruksi pembayaran<textarea id="si">${esc(s.instruksi)}</textarea></label><button class="btn" onclick="sSave()">Simpan pengaturan</button></div>`}
-function sSave(){const j=+$('#sj').value;if(!(j>=1))return toast('Batas waktu minimal 1 jam');db.settings={bank:$('#sb').value.trim(),jam:j,instruksi:$('#si').value.trim()};aud('mengubah pengaturan');save();toast('Pengaturan disimpan')}
+function aContent(){db.content=db.content||{};const c=db.content;return `<div class="panel"><h2>Teks halaman utama</h2><label>Judul utama<input id="ct" value="${esc(c.heroTitle||'Belajar di bawah atap joglo.')}"></label><label>Deskripsi utama<textarea id="cx">${esc(c.heroText||'Pendopo Gading adalah ruang belajar dan berkumpul bergaya joglo.')}</textarea></label><button class="btn" onclick="saveHero()">Simpan teks utama</button></div>
+ <div class="panel"><h2>Artikel</h2><p class="mut">Tambah artikel melalui form atau edit daftar JSON di bawah. Isi JSON: [kategori, judul, tanggal, ringkasan, isi].</p><label>Kategori<input id="newCat" placeholder="Batik, Tari, Yoga..."></label><label>Judul<input id="newTitle"></label><label>Tanggal<input id="newDate" placeholder="24 Des 2026"></label><label>Ringkasan<input id="newSummary"></label><label>Isi artikel<textarea id="newBody"></textarea></label><button class="btn ghost sm" onclick="addArticle()">Tambah artikel</button><textarea id="ca" style="min-height:260px;font-family:monospace;margin-top:14px">${esc(JSON.stringify(c.articles||ARTIKEL_DEFAULT,null,2))}</textarea><button class="btn" onclick="saveArticles()">Simpan perubahan artikel</button></div>
+ <div class="panel"><h2>Galeri foto</h2><p class="mut">Tambah foto dengan URL yang dapat dibuka publik, atau edit daftar JSON di bawah. Format: [caption, URL gambar].</p><label>Caption foto<input id="newCaption"></label><label>URL gambar<input id="newPhotoUrl" type="url" placeholder="https://..."></label><button class="btn ghost sm" onclick="addPhoto()">Tambah foto</button><textarea id="cg" style="min-height:200px;font-family:monospace;margin-top:14px">${esc(JSON.stringify(c.gallery||GALERI_DEFAULT,null,2))}</textarea><button class="btn" onclick="saveGallery()">Simpan perubahan galeri</button></div>`}
+function saveHero(){db.content=db.content||{};db.content.heroTitle=$('#ct').value.trim();db.content.heroText=$('#cx').value.trim();aud('mengubah teks halaman utama');save();toast('Teks halaman utama disimpan')}
+function addArticle(){const cat=$('#newCat').value.trim(),title=$('#newTitle').value.trim(),date=$('#newDate').value.trim(),summary=$('#newSummary').value.trim(),body=$('#newBody').value.trim();if(!cat||!title||!body)return toast('Isi kategori, judul, dan isi artikel');try{const a=JSON.parse($('#ca').value);a.unshift([cat,title,date,summary,body]);$('#ca').value=JSON.stringify(a,null,2);$('#newCat').value=$('#newTitle').value=$('#newDate').value=$('#newSummary').value=$('#newBody').value='';toast('Artikel ditambahkan. Klik Simpan perubahan artikel.')}catch{toast('JSON artikel perlu disimpan atau diperbaiki dulu.')}}
+function addPhoto(){const cap=$('#newCaption').value.trim(),url=$('#newPhotoUrl').value.trim();if(!cap||!url)return toast('Isi caption dan URL foto');try{const g=JSON.parse($('#cg').value);g.push([cap,url]);$('#cg').value=JSON.stringify(g,null,2);$('#newCaption').value=$('#newPhotoUrl').value='';toast('Foto ditambahkan. Klik Simpan perubahan galeri.')}catch{toast('JSON galeri perlu disimpan atau diperbaiki dulu.')}}
+function saveArticles(){try{const a=JSON.parse($('#ca').value);if(!Array.isArray(a)||a.some(x=>!Array.isArray(x)||x.length<5))throw 0;db.content.articles=a;aud('mengubah artikel');save();route();toast('Artikel disimpan')}catch{toast('Format artikel tidak valid. Gunakan 5 kolom per artikel.')}}
+function saveGallery(){try{const g=JSON.parse($('#cg').value);if(!Array.isArray(g)||g.some(x=>!Array.isArray(x)||x.length<2))throw 0;db.content.gallery=g;aud('mengubah galeri foto');save();route();toast('Galeri disimpan')}catch{toast('Format galeri tidak valid. Gunakan [caption, URL].')}}
+function aSet(){const s=db.settings;return `<div class="panel" style="max-width:560px"><label>Info rekening bank<input id="sb" value="${esc(s.bank)}"></label><label>Batas waktu transfer (jam)<input id="sj" type="number" min="1" value="${s.jam}"></label><label>Teks instruksi pembayaran<textarea id="si">${esc(s.instruksi)}</textarea></label><label>Kebijakan pembatalan<textarea id="sc">${esc(s.cancelPolicy||'Pembatalan dapat dilakukan sebelum pembayaran dikonfirmasi. Hubungi admin untuk bantuan pengembalian dana.')}</textarea></label><button class="btn" onclick="sSave()">Simpan pengaturan</button></div>`}
+function sSave(){const j=+$('#sj').value;if(!(j>=1))return toast('Batas waktu minimal 1 jam');db.settings={...db.settings,bank:$('#sb').value.trim(),jam:j,instruksi:$('#si').value.trim(),cancelPolicy:$('#sc').value.trim()};aud('mengubah pengaturan');save();toast('Pengaturan disimpan')}
 
 /* ===== Navigasi, akun, dan bagian halaman ===== */
 function go(id){if(!/^#\/?$/.test(location.hash)){location.hash='#/';setTimeout(()=>go(id),80);return}
@@ -343,18 +362,20 @@ function secSahabat(){const l=topList(),mx=l[0]?.c||1;
  <div class="chips"><button class="chip ${tm?'':'on'}" onclick="tm=0;route()">Sepanjang waktu</button><button class="chip ${tm?'on':''}" onclick="tm=1;route()">Bulan ini</button></div>
  <ol class="top">${l.map((x,i)=>`<li><span class="rk">${i+1}</span><div>${esc(mask(x.n))}<div class="bar" style="width:${Math.round(x.c/mx*100)}%"></div></div><b>${x.c} kelas</b></li>`).join('')||'<li class="mut">Belum ada data.</li>'}</ol></section>`}
 
-const GALERI=[['Latihan tari sore',''],['Kelas membatik',''],['Gamelan bersama',''],['Yoga pagi',''],['Ngobrol usai kelas',''],['Hasil karya peserta',''],['Workshop keramik',''],['Foto bersama','']]; // isi path foto asli, mis. 'foto/tari.jpg'
+const GALERI_DEFAULT=[['Latihan tari sore',''],['Kelas membatik',''],['Gamelan bersama',''],['Yoga pagi',''],['Ngobrol usai kelas',''],['Hasil karya peserta',''],['Workshop keramik',''],['Foto bersama','']];
+const GALERI=()=>db.content?.gallery?.length?db.content.gallery:GALERI_DEFAULT;
 const TONES=['#6B5A3A','#2F5A44','#8A6B3B','#4A3A28','#3F6A57','#7A5E34','#5A4630','#2A4B3A'];
-const secPeople=()=>`<section class="wrap" id="people"><h2>The People</h2><p class="mut">Wajah-wajah yang bikin pendopo selalu hangat.</p><div class="gal">${GALERI.map(([c,s],i)=>`<button onclick="foto(${i})" aria-label="${esc(c)}">${s?`<img src="${esc(s)}" alt="${esc(c)}" loading="lazy">`:`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;background:${TONES[i%8]}" aria-hidden="true"><circle cx="50" cy="40" r="15" fill="#ffffff44"/><path d="M20 100c0-22 13-34 30-34s30 12 30 34z" fill="#ffffff33"/></svg>`}<span>${esc(c)}</span></button>`).join('')}</div></section>`;
-function foto(i){const [c,s]=GALERI[i];modal(`${s?`<img class="proof" style="max-height:70vh;margin:0 auto" src="${esc(s)}" alt="${esc(c)}">`:'<p class="mut">Foto belum diisi. Ganti path gambar di daftar GALERI pada kode.</p>'}<h3 style="margin-top:12px">${esc(c)}</h3><button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
+const secPeople=()=>`<section class="wrap" id="people"><h2>The People</h2><p class="mut">Wajah-wajah yang bikin pendopo selalu hangat.</p><div class="gal">${GALERI().map(([c,s],i)=>`<button onclick="foto(${i})" aria-label="${esc(c)}">${s?`<img src="${esc(s)}" alt="${esc(c)}" loading="lazy">`:`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;background:${TONES[i%8]}" aria-hidden="true"><circle cx="50" cy="40" r="15" fill="#ffffff44"/><path d="M20 100c0-22 13-34 30-34s30 12 30 34z" fill="#ffffff33"/></svg>`}<span>${esc(c)}</span></button>`).join('')}</div></section>`;
+function foto(i){const [c,s]=GALERI()[i];modal(`${s?`<img class="proof" style="max-height:70vh;margin:0 auto" src="${esc(s)}" alt="${esc(c)}">`:'<p class="mut">Foto belum diisi. Tambahkan URL gambar di Panel Admin, menu Konten.</p>'}<h3 style="margin-top:12px">${esc(c)}</h3><button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
 
-const ARTIKEL=[
+const ARTIKEL_DEFAULT=[
 ['Yoga','Mengapa pendopo cocok untuk berlatih yoga','12 Des 2026','Atap tinggi, lantai kayu, dan angin dari taman membuat pendopo terasa lapang.','Pendopo dirancang terbuka agar udara mengalir. Itu sebabnya napas terasa lebih ringan saat berlatih di sini.\n\nLantai kayunya hangat dan stabil, cocok untuk pose berdiri maupun duduk. Bawa matras sendiri, atau pinjam di tempat.'],
 ['Gamelan','Tiga alat gamelan yang ramah untuk pemula','5 Des 2026','Saron, bonang, dan kendang: mulai dari mana dan apa yang dilatih.','Saron paling mudah dimulai karena polanya jelas. Bonang melatih pendengaran terhadap nada pengiring. Kendang mengatur tempo seluruh permainan.\n\nDi kelas Gamelan Dasar kamu akan mencoba ketiganya sebelum bermain satu gending sederhana bersama.'],
 ['Batik','Merawat kain batik buatan sendiri','28 Nov 2026','Cara mencuci dan menyimpan batik tulis agar warnanya awet.','Cuci dengan tangan memakai sabun lembut, jangan diperas keras, dan keringkan di tempat teduh.\n\nSimpan kain dilipat longgar, jauh dari sinar matahari langsung. Hindari kamper karena bisa mengubah warna.'],
 ['Tari','Postur tari Jawa: dasar yang sering terlewat','20 Nov 2026','Mengapa kelas pertama banyak membahas cara berdiri.','Hampir semua gerak tari Jawa berangkat dari sikap tubuh: bahu rileks, lutut sedikit ditekuk, pandangan tenang.\n\nLatihan postur sederhana ini juga baik untuk keseharian, terutama bagi yang banyak duduk.']]; // artikel contoh, ganti sesuai kebutuhan
-const secArtikel=()=>`<section class="wrap" id="artikel"><h2>Artikel</h2>${ARTIKEL.map((a,i)=>`<button class="cl" onclick="artikel(${i})"><span class="badge b-x">${a[0]}</span> <small>${a[2]}</small><h3 style="margin:6px 0 2px">${esc(a[1])}</h3><span class="mut">${esc(a[3])}</span></button>`).join('')}</section>`;
-function artikel(i){const a=ARTIKEL[i];modal(`<small class="mut">${a[0]}, ${a[2]}</small><h2>${esc(a[1])}</h2>${a[4].split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}<button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
+const ARTIKEL=()=>db.content?.articles?.length?db.content.articles:ARTIKEL_DEFAULT;
+const secArtikel=()=>`<section class="wrap" id="artikel"><h2>Artikel</h2>${ARTIKEL().map((a,i)=>`<button class="cl" onclick="artikel(${i})"><span class="badge b-x">${a[0]}</span> <small>${a[2]}</small><h3 style="margin:6px 0 2px">${esc(a[1])}</h3><span class="mut">${esc(a[3])}</span></button>`).join('')}</section>`;
+function artikel(i){const a=ARTIKEL()[i];modal(`<small class="mut">${a[0]}, ${a[2]}</small><h2>${esc(a[1])}</h2>${a[4].split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}<button class="btn ghost sm" onclick="closeM()">Tutup</button>`)}
 
 /* ===== Widget WhatsApp ===== */
 function waT(){const p=$('#wap');p.hidden=!p.hidden;if(!p.hidden){if(me&&!$('#wan').value)$('#wan').value=me.nama;$('#wan').focus()}}
